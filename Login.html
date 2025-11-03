@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% load static %}
+<meta charset="utf-8">
+<title>Login | Touch Hospital Medical</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="csrf-token" content="{% csrf_token %}">
+<link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet" />
+<link href="{% static 'css/fancybox/jquery.fancybox.css' %}" rel="stylesheet">
+<link href="{% static 'css/flexslider.css' %}" rel="stylesheet" />
+<link href="{% static 'css/style.css' %}" rel="stylesheet" />
+</head>
+<body>
+<div id="wrapper">
+    <!-- start header -->
+    <header>
+        <div class="navbar navbar-default navbar-static-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a class="navbar-brand" href="{% url 'index' %}"><img src="{% static 'img/klogo.png' %}" alt="logo"/></a>
+                </div>
+                <div class="navbar-collapse collapse ">
+                    <ul class="nav navbar-nav">
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'about' %}">About Us</a></li>
+                        <li class="active"><a href="{% url 'login' %}">Login</a></li>
+                        <li><a href="{% url 'register' %}">Register</a></li>
+                        <li><a href="{% url 'image_upload' %}">Upload Image</a></li>
+                        <li><a href="{% url 'treatment' %}">Disease</a></li>
+                        <li><a href="{% url 'doctors' %}">Doctors</a></li>
+                        <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header><!-- end header -->
+
+    <section id="inner-headline">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2 class="pageTitle">Login</h2>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3">
+                    <div class="panel panel-default">
+                        <div class="panel-heading"><h3 class="panel-title">Login to your account</h3></div>
+                        <div class="panel-body">
+                            <form method="post" action="{% url 'login' %}" novalidate>
+                                {% csrf_token %}
+                                <div class="form-group">
+                                    <label for="username">Username or Email:</label>
+                                    <input type="text" class="form-control" id="username" name="username" placeholder="Enter username or email" required aria-describedby="usernameHelp">
+                                    <small id="usernameHelp" class="form-text text-muted">Enter your username or a valid email address.</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="password">Password:</label>
+                                    <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" required aria-describedby="capsWarning">
+                                    <small id="capsWarning" class="form-text text-warning" style="display:none;">Warning: Caps Lock is on.</small>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">Login</button>
+                            </form>
+                            {% if error %}
+                            <div class="alert alert-danger" role="alert" style="margin-top:10px;">{{ error }}</div>
+                            {% endif %}
+                            <hr>
+                            <p>New here? <a href="{% url 'register' %}">Register first</a> to access the system.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer (copy from your template) -->
+    <!-- ... copy the footer code from your original template ... -->
+</div>
+<script src="{% static 'js/jquery.js' %}"></script>
+<script src="{% static 'js/bootstrap.min.js' %}"></script>
+<script>
+(function(){
+  var form = document.querySelector('form');
+  var username = document.getElementById('username');
+  var password = document.getElementById('password');
+  var caps = document.getElementById('capsWarning');
+  function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function isUsername(v){ return /^[A-Za-z0-9._@-]{3,100}$/.test(v); }
+  password.addEventListener('keyup', function(e){
+    var s = e.getModifierState && e.getModifierState('CapsLock');
+    caps.style.display = s ? 'inline' : 'none';
+  });
+  form.addEventListener('submit', function(e){
+    var v = username.value.trim();
+    if(!v || !(isEmail(v) || isUsername(v))){
+      e.preventDefault();
+      alert('Please enter a valid username or email.');
+      return false;
+    }
+    if(!password.value){
+      e.preventDefault();
+      alert('Please enter your password.');
+      return false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

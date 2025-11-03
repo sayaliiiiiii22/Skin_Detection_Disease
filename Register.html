@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% load static %}
+<meta charset="utf-8">
+<title>Register | Touch Hospital Medical Free HTML web Template</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="csrf-token" content="{% csrf_token %}">
+<link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet" />
+<link href="{% static 'css/fancybox/jquery.fancybox.css' %}" rel="stylesheet">
+<link href="{% static 'css/flexslider.css' %}" rel="stylesheet" />
+<link href="{% static 'css/style.css' %}" rel="stylesheet" />
+</head>
+<body>
+<div id="wrapper">
+    <!-- start header -->
+    <header>
+        <div class="navbar navbar-default navbar-static-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a class="navbar-brand" href="{% url 'index' %}"><img src="{% static 'img/klogo.png' %}" alt="logo"/></a>
+                </div>
+                <div class="navbar-collapse collapse ">
+                    <ul class="nav navbar-nav">
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'about' %}">About Us</a></li>
+                        <li><a href="{% url 'login' %}">Login</a></li>
+                        <li class="active"><a href="{% url 'register' %}">Register</a></li>
+                        <li><a href="{% url 'image_upload' %}">Upload Image</a></li>
+                        <li><a href="{% url 'treatment' %}">Disease</a></li>
+                        <li><a href="{% url 'doctors' %}">Doctors</a></li>
+                        <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header><!-- end header -->
+
+    <section id="inner-headline">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2 class="pageTitle">Register</h2>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3">
+                    <div class="panel panel-default">
+                        <div class="panel-heading"><h3 class="panel-title">Create a new account</h3></div>
+                        <div class="panel-body">
+                            <form method="post" action="{% url 'register' %}" novalidate>
+                                {% csrf_token %}
+                                <div class="form-group">
+                                    <label for="username">Username:</label>
+                                    <input type="text" class="form-control" id="username" name="username" placeholder="Create Username" required aria-describedby="usernameHelp">
+                                    <small id="usernameHelp" class="form-text text-muted">3-20 characters, letters and digits only.</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email:</label>
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="Enter Email" required aria-describedby="emailHelp">
+                                    <small id="emailHelp" class="form-text text-muted">Enter a valid email address.</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="password">Password:</label>
+                                    <input type="password" class="form-control" id="password" name="password" placeholder="Password" required aria-describedby="pwdHelp capsWarning">
+                                    <small id="pwdHelp" class="form-text text-muted">Min 8 chars, with uppercase, lowercase, number, and special character.</small>
+                                    <small id="capsWarning" class="form-text text-warning" style="display:none;">Warning: Caps Lock is on.</small>
+                                    <div class="progress" style="margin-top:8px; height:8px;">
+                                      <div id="pwdStrength" class="progress-bar" role="progressbar" style="width:0%"></div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmpassword">Confirm Password:</label>
+                                    <input type="password" class="form-control" id="confirmpassword" name="confirmpassword" placeholder="Confirm Password" required aria-describedby="confirmHelp">
+                                    <small id="confirmHelp" class="form-text text-muted">Must match the password.</small>
+                                </div>
+                                <button type="submit" class="btn btn-success btn-block">Register</button>
+                            </form>
+                            {% if error %}
+                            <div class="alert alert-danger" role="alert" style="margin-top:10px;">{{ error }}</div>
+                            {% endif %}
+                            <div class="mt-3 text-center">
+                                <hr>
+                                <p>Already registered? <a href="{% url 'login' %}">Login here</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Copy your footer code here as in template -->
+</div>
+<script src="{% static 'js/jquery.js' %}"></script>
+<script src="{% static 'js/bootstrap.min.js' %}"></script>
+<script>
+(function(){
+  var form = document.querySelector('form');
+  var username = document.getElementById('username');
+  var email = document.getElementById('email');
+  var password = document.getElementById('password');
+  var confirm = document.getElementById('confirmpassword');
+  var caps = document.getElementById('capsWarning');
+  var bar = document.getElementById('pwdStrength');
+  function testStrength(p){
+    var score = 0;
+    if(p.length >= 8) score += 1;
+    if(/[A-Z]/.test(p)) score += 1;
+    if(/[a-z]/.test(p)) score += 1;
+    if/\d/.test(p) ? score += 1 : score;
+    if(/[^A-Za-z0-9]/.test(p)) score += 1;
+    return score; // 0-5
+  }
+  password.addEventListener('keyup', function(e){
+    var s = e.getModifierState && e.getModifierState('CapsLock');
+    caps.style.display = s ? 'inline' : 'none';
+    var score = testStrength(password.value);
+    var pct = (score/5)*100;
+    bar.style.width = pct + '%';
+    bar.className = 'progress-bar ' + (pct>=80?'bg-success': pct>=60?'bg-info': pct>=40?'bg-warning':'bg-danger');
+  });
+  function isValidUsername(v){ return /^[A-Za-z0-9]{3,20}$/.test(v); }
+  function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function meetsPolicy(p){
+    return p.length>=8 && /[A-Z]/.test(p) && /[a-z]/.test(p) && /\d/.test(p) && /[^A-Za-z0-9]/.test(p);
+  }
+  form.addEventListener('submit', function(e){
+    if(!isValidUsername(username.value.trim())){
+      e.preventDefault(); alert('Username must be 3-20 characters, letters and digits only.'); return false;
+    }
+    if(!isEmail(email.value.trim())){
+      e.preventDefault(); alert('Please enter a valid email address.'); return false;
+    }
+    if(!meetsPolicy(password.value)){
+      e.preventDefault(); alert('Password must be at least 8 characters and include uppercase, lowercase, digit, and special character.'); return false;
+    }
+    if(password.value !== confirm.value){
+      e.preventDefault(); alert('Passwords do not match.'); return false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
+
